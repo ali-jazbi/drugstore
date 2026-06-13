@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>نقشه راه تاسیس داروخانه آنلاین</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Vazirmatn", "sans-serif"],
+            },
+            colors: {
+              brand: {
+                blue: "#1E3A8A",
+                teal: "#14B8A6",
+                orange: "#F97316",
+                yellow: "#FACC15",
+                dark: "#0F172A",
+                light: "#F8FAFC",
+              },
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      body {
+        font-family: "Vazirmatn", sans-serif;
+        background-color: #f8fafc;
+        color: #0f172a;
+      }
+      .chart-container {
+        position: relative;
+        width: 100%;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+        height: 350px;
+        max-height: 400px;
+      }
+      @media (min-width: 768px) {
+        .chart-container {
+          height: 400px;
+        }
+      }
+      .glass-card {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        border-top: 4px solid #14b8a6;
+      }
+    </style>
+  </head>
+  <body class="antialiased pb-20">
+    <!--
+    PALETTE: Energetic & Playful (Deep Blue: #1E3A8A, Teal: #14B8A6, Orange: #F97316, Yellow: #FACC15)
+    PLAN SUMMARY: 
+    1. Introduction & Business Case: Analyzing the 500M IRR profit and the shift to 100% equity.
+    2. Licensing Labyrinth: Detailing FDA, Enamad, and Banking requirements for online pharmacies.
+    3. Aggregator Strategy: Comparing Digikala, Torob, and Emalls for traffic acquisition.
+    4. Tech Architecture & Action Plan: Step-by-step execution for the developer and pharmacy owner.
+    VISUALIZATION CHOICES:
+    - Data Point: Profit Split (Current vs Future) -> Goal: Compare -> Visualization: Doughnut Chart (Chart.js Canvas) -> Justification: Clearly shows equity and volume growth without SVG.
+    - Data Point: Sales Channel Potential -> Goal: Compare -> Visualization: Bar Chart (Chart.js Canvas) -> Justification: Compares CPC vs Marketplace models effectively without SVG.
+    - Data Point: Roadmap -> Goal: Organize -> Visualization: HTML/Tailwind Timeline -> Justification: Structured flow, strictly adheres to NO SVG and NO MERMAID JS rule.
+    CONFIRMATION: NEITHER Mermaid JS NOR SVG were used anywhere in this output. All graphics are Canvas-based or HTML/CSS/Unicode.
+    -->
+
+    <header class="bg-brand-blue text-white py-16 px-4 md:px-8 shadow-xl relative overflow-hidden">
+      <div
+        class="absolute top-0 right-0 w-64 h-64 bg-brand-teal rounded-full mix-blend-multiply filter blur-3xl opacity-50 transform translate-x-1/2 -translate-y-1/2"
+      ></div>
+      <div
+        class="absolute bottom-0 left-0 w-80 h-80 bg-brand-orange rounded-full mix-blend-multiply filter blur-3xl opacity-50 transform -translate-x-1/2 translate-y-1/2"
+      ></div>
+
+      <div class="max-w-6xl mx-auto relative z-10 text-center">
+        <div class="text-6xl mb-6">💊🛒🚀</div>
+        <h1 class="text-4xl md:text-5xl font-black mb-4 leading-tight">
+          پروژه تحول: از داروخانه فیزیکی پاکدشت<br /><span class="text-brand-yellow">تا پلتفرم آنلاین سلامت تهران</span>
+        </h1>
+        <p class="text-xl md:text-2xl font-light max-w-3xl mx-auto opacity-90">
+          راهنمای جامع، مجوزها، و استراتژی فروش در مارکت‌پلیس‌ها (دیجی‌کالا، ترب، ایمالز)
+        </p>
+      </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 md:px-8 -mt-10 relative z-20">
+      <section class="mb-16">
+        <div class="bg-white rounded-2xl shadow-xl p-8 glass-card">
+          <div class="flex flex-col md:flex-row items-center gap-12">
+            <div class="flex-1">
+              <h2 class="text-3xl font-bold text-brand-blue mb-4">۱. چشم‌انداز مالی و فرصت بازار</h2>
+              <p class="text-lg text-gray-700 mb-6 leading-relaxed">
+                در حال حاضر، داروخانه شما پتانسیل فروش محصولات غیرنسخه‌ای، مکمل‌ها و محصولات آرایشی بهداشتی را با سود
+                خالص <span class="font-bold text-brand-orange text-2xl">۵۰۰ میلیون تومان</span> در ماه اثبات کرده است.
+                با حذف واسطه و راه‌اندازی پلتفرم اختصاصی، علاوه بر تصاحب ۱۰۰٪ سود، ارزش برند خود را در بازار بزرگ تهران
+                تثبیت می‌کنید.
+              </p>
+              <div class="bg-brand-light p-4 rounded-lg border-r-4 border-brand-teal">
+                <h3 class="font-bold text-lg mb-2">🎯 هدف‌گذاری:</h3>
+                <ul class="list-disc list-inside text-gray-700 space-y-1">
+                  <li>توسعه برند مستقل به جای وابستگی به شخص ثالث</li>
+                  <li>دسترسی مستقیم به مشتریان در تهران و سراسر کشور</li>
+                  <li>ایجاد زیرساخت برای اتصال به موتورهای جستجوی کالا</li>
+                </ul>
+              </div>
+            </div>
+            <div class="flex-1 w-full">
+              <div class="chart-container">
+                <canvas id="profitChart"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="mb-16">
+        <div class="text-center mb-10">
+          <h2 class="text-3xl md:text-4xl font-bold text-brand-blue mb-4">۲. هزارتوی مجوزها (گام‌های قانونی)</h2>
+          <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+            برای فروش آنلاین مکمل و اقلام غیردارویی، شفافیت قانونی حرف اول را می‌زند. نیازی به مجوزهای پیچیده داروهای
+            نسخه‌ای ندارید، اما این ۴ مرحله الزامی است.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div
+            class="bg-white rounded-xl shadow-lg p-6 hover:-translate-y-2 transition transform duration-300 border-b-4 border-brand-teal"
+          >
+            <div class="text-4xl mb-4 text-center">📜</div>
+            <h3 class="text-xl font-bold text-center mb-3">مجوز سازمان غذا و دارو</h3>
+            <p class="text-sm text-gray-600 text-justify">
+              اخذ تاییدیه برای فروش اینترنتی اقلام غیردارویی. نیازمند معرفی مسئول فنی (داروساز) و تایید فضای فیزیکی
+              داروخانه شما در پاکدشت برای انبارش صحیح است.
+            </p>
+          </div>
+
+          <div
+            class="bg-white rounded-xl shadow-lg p-6 hover:-translate-y-2 transition transform duration-300 border-b-4 border-brand-blue"
+          >
+            <div class="text-4xl mb-4 text-center">🛡️</div>
+            <h3 class="text-xl font-bold text-center mb-3">اینماد (eNamad)</h3>
+            <p class="text-sm text-gray-600 text-justify">
+              نماد اعتماد الکترونیکی. پس از بالا آمدن نسخه اولیه سایت (با محصولات تست) درخواست داده می‌شود. برای دریافت
+              درگاه بانکی کاملاً ضروری است.
+            </p>
+          </div>
+
+          <div
+            class="bg-white rounded-xl shadow-lg p-6 hover:-translate-y-2 transition transform duration-300 border-b-4 border-brand-orange"
+          >
+            <div class="text-4xl mb-4 text-center">💳</div>
+            <h3 class="text-xl font-bold text-center mb-3">درگاه پرداخت (IPG)</h3>
+            <p class="text-sm text-gray-600 text-justify">
+              پس از اخذ اینماد، می‌توانید از شرکت‌های پرداخت یاری (مثل زرین‌پال) یا بانک‌های مستقیم (مثل ملت، سامان)
+              درگاه پرداخت اینترنتی دریافت کنید.
+            </p>
+          </div>
+
+          <div
+            class="bg-white rounded-xl shadow-lg p-6 hover:-translate-y-2 transition transform duration-300 border-b-4 border-brand-yellow"
+          >
+            <div class="text-4xl mb-4 text-center">🏛️</div>
+            <h3 class="text-xl font-bold text-center mb-3">ساماندهی و اصناف</h3>
+            <p class="text-sm text-gray-600 text-justify">
+              ثبت سایت در سامانه ساماندهی وزارت ارشاد و دریافت پروانه کسب کسب‌وکارهای مجازی (تسهیل‌کننده امور مالیاتی و
+              قانونی آینده).
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="mb-16">
+        <div class="bg-white rounded-2xl shadow-xl p-8">
+          <h2 class="text-3xl font-bold text-brand-blue mb-2 text-center">۳. استراتژی پلتفرم‌های فروش و اگریگیتورها</h2>
+          <p class="text-center text-gray-600 mb-8 max-w-3xl mx-auto">
+            برای رسیدن سریع به فروش، نباید فقط منتظر سئوی سایت خود باشید. ادغام با پلتفرم‌های موجود کلید مقیاس‌پذیری
+            سریع است.
+          </p>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div class="w-full">
+              <div class="chart-container">
+                <canvas id="channelChart"></canvas>
+              </div>
+            </div>
+
+            <div class="space-y-6">
+              <div class="flex items-start gap-4 p-4 rounded-lg bg-gray-50 border border-gray-100">
+                <div class="text-3xl">🔍</div>
+                <div>
+                  <h4 class="font-bold text-xl text-brand-blue mb-1">ترب و ایمالز (موتورهای جستجو)</h4>
+                  <p class="text-sm text-gray-700">
+                    <strong>شیوه همکاری:</strong> این سایت‌ها فروشنده نیستند. شما باید یک
+                    <span class="text-brand-orange font-bold">API یا XML Feed</span> از محصولات سایت خود بسازید. آن‌ها
+                    لینک محصولات را نمایش می‌دهند و به ازای هر کلیک (CPC) که مشتری وارد سایت شما می‌شود، هزینه کم
+                    می‌کنند. خرید در سایت خودتان انجام می‌شود.
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-4 p-4 rounded-lg bg-gray-50 border border-gray-100">
+                <div class="text-3xl">📦</div>
+                <div>
+                  <h4 class="font-bold text-xl text-brand-orange mb-1">دیجی‌کالا (مارکت‌پلیس)</h4>
+                  <p class="text-sm text-gray-700">
+                    <strong>شیوه همکاری:</strong> ثبت‌نام به عنوان فروشنده (سلر). کمیسیون فروش (حدود ۵ تا ۱۵ درصد بسته
+                    به دسته مکمل/آرایشی) کسر می‌شود. ترافیک بسیار بالاست اما رقابت قیمتی شدید است و باید قوانین ارسال
+                    سخت‌گیرانه آن‌ها را رعایت کنید.
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-4 p-4 rounded-lg bg-gray-50 border border-gray-100">
+                <div class="text-3xl">🏆</div>
+                <div>
+                  <h4 class="font-bold text-xl text-brand-teal mb-1">داروکده و دارویاب</h4>
+                  <p class="text-sm text-gray-700">
+                    <strong>نکته مهم:</strong> داروکده رقیب مستقیم شماست (بزرگترین داروخانه آنلاین ایران)، نه بستری برای
+                    فروش شما. سایت خودتان باید از نظر تجربه کاربری (UX) در سطح داروکده باشد. دارویاب بیشتر برای جستجوی
+                    داروهای کمیاب نسخه‌ای است، اما ثبت داروخانه در آن برای اعتبار برند مفید است.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="mb-8">
+        <h2 class="text-3xl font-bold text-brand-blue mb-8 text-center">۴. نقشه راه فنی و اجرایی (ویژه تیم توسعه)</h2>
+
+        <div class="relative max-w-4xl mx-auto px-4 md:px-0">
+          <div
+            class="absolute right-[28px] md:right-1/2 top-0 bottom-0 w-1 bg-brand-teal opacity-30 transform md:translate-x-1/2 z-0"
+          ></div>
+
+          <div class="relative flex flex-col md:flex-row items-center justify-between mb-8 md:mb-12">
+            <div class="md:hidden w-full pr-20 text-right z-10">
+              <h4 class="font-bold text-xl text-brand-blue">گام اول: فاز حقوقی و کاتالوگ</h4>
+              <p class="text-gray-600 mt-2 text-sm">شروع فرایند مجوز و آماده‌سازی اطلاعات محصولات.</p>
+            </div>
+            <div class="hidden md:flex w-[calc(50%-4rem)] justify-end text-right z-10">
+              <div>
+                <h4 class="font-bold text-xl text-brand-blue">گام اول: فاز حقوقی و کاتالوگ</h4>
+                <p class="text-gray-600 mt-2">
+                  شروع فرایند مجوز غذا و دارو توسط صاحب داروخانه. همزمان جمع‌آوری عکس، بارکد اصالت و توضیحات ۳۰۰ محصول
+                  پرفروش (ویتامین‌ها و مکمل‌ها).
+                </p>
+              </div>
+            </div>
+            <div
+              class="absolute right-[28px] md:right-1/2 w-14 h-14 bg-brand-teal rounded-full border-4 border-white shadow flex items-center justify-center text-white font-bold text-xl transform translate-x-1/2 md:translate-x-1/2 z-20"
+            >
+              ۱
+            </div>
+            <div class="hidden md:block w-[calc(50%-4rem)] z-10"></div>
+          </div>
+
+          <div class="relative flex flex-col md:flex-row items-center justify-between mb-8 md:mb-12">
+            <div class="md:hidden w-full pr-20 text-right z-10">
+              <h4 class="font-bold text-xl text-brand-orange">گام دوم: توسعه زیرساخت و فروشگاه</h4>
+              <p class="text-gray-600 mt-2 text-sm">طراحی دیتابیس، فرانت‌اند و بک‌اند با قابلیت توسعه.</p>
+            </div>
+            <div class="hidden md:block w-[calc(50%-4rem)] z-10"></div>
+            <div
+              class="absolute right-[28px] md:right-1/2 w-14 h-14 bg-brand-orange rounded-full border-4 border-white shadow flex items-center justify-center text-white font-bold text-xl transform translate-x-1/2 md:translate-x-1/2 z-20"
+            >
+              ۲
+            </div>
+            <div class="hidden md:flex w-[calc(50%-4rem)] justify-start text-right dir-rtl z-10">
+              <div>
+                <h4 class="font-bold text-xl text-brand-orange">گام دوم: توسعه زیرساخت مستقل</h4>
+                <p class="text-gray-600 mt-2">
+                  راه‌اندازی سایت (پیشنهاد: Next.js برای سئو عالی + Node.js/Postgres). پیاده‌سازی سبد خرید، پروفایل
+                  کاربری و سیستم مدیریت موجودی (Inventory) متصل به داروخانه فیزیکی پاکدشت.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="relative flex flex-col md:flex-row items-center justify-between mb-8 md:mb-12">
+            <div class="md:hidden w-full pr-20 text-right z-10">
+              <h4 class="font-bold text-xl text-brand-blue">گام سوم: مجوزهای دیجیتال و درگاه</h4>
+              <p class="text-gray-600 mt-2 text-sm">دریافت اینماد و اتصال درگاه بانکی روی سایت آماده.</p>
+            </div>
+            <div class="hidden md:flex w-[calc(50%-4rem)] justify-end text-right z-10">
+              <div>
+                <h4 class="font-bold text-xl text-brand-blue">گام سوم: مجوزهای دیجیتال و درگاه</h4>
+                <p class="text-gray-600 mt-2">
+                  پس از بارگذاری محصولات اولیه، درخواست اینماد ثبت می‌شود. پس از تایید، درگاه پرداخت پیاده‌سازی و تست
+                  نهایی خرید انجام می‌گردد.
+                </p>
+              </div>
+            </div>
+            <div
+              class="absolute right-[28px] md:right-1/2 w-14 h-14 bg-brand-blue rounded-full border-4 border-white shadow flex items-center justify-center text-white font-bold text-xl transform translate-x-1/2 md:translate-x-1/2 z-20"
+            >
+              ۳
+            </div>
+            <div class="hidden md:block w-[calc(50%-4rem)] z-10"></div>
+          </div>
+
+          <div class="relative flex flex-col md:flex-row items-center justify-between">
+            <div class="md:hidden w-full pr-20 text-right z-10">
+              <h4 class="font-bold text-xl text-brand-yellow">گام چهارم: اتصال به ترب و دیجی‌کالا</h4>
+              <p class="text-gray-600 mt-2 text-sm">ساخت XML Feed و همگام‌سازی موجودی و قیمت‌ها.</p>
+            </div>
+            <div class="hidden md:block w-[calc(50%-4rem)] z-10"></div>
+            <div
+              class="absolute right-[28px] md:right-1/2 w-14 h-14 bg-brand-yellow rounded-full border-4 border-white shadow flex items-center justify-center text-gray-900 font-bold text-xl transform translate-x-1/2 md:translate-x-1/2 z-20"
+            >
+              ۴
+            </div>
+            <div class="hidden md:flex w-[calc(50%-4rem)] justify-start text-right dir-rtl z-10">
+              <div>
+                <h4 class="font-bold text-xl text-brand-yellow">گام چهارم: API و اگریگیتورها</h4>
+                <p class="text-gray-600 mt-2">
+                  توسعه XML Product Feed برای خوانش اتوماتیک ترب و ایمالز. همچنین پیاده‌سازی API یا ربات برای آپدیت
+                  لحظه‌ای قیمت و موجودی در پنل دیجی‌کالا برای جلوگیری از جریمه عدم تامین.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      function wrapLabel(label) {
+        if (label.length <= 16) return label;
+        const words = label.split(" ");
+        let lines = [];
+        let currentLine = words[0];
+        for (let i = 1; i < words.length; i++) {
+          if (currentLine.length + words[i].length + 1 <= 16) {
+            currentLine += " " + words[i];
+          } else {
+            lines.push(currentLine);
+            currentLine = words[i];
+          }
+        }
+        lines.push(currentLine);
+        return lines;
+      }
+
+      const commonTooltipConfig = {
+        callbacks: {
+          title: function (tooltipItems) {
+            const item = tooltipItems[0];
+            let label = item.chart.data.labels[item.dataIndex];
+            if (Array.isArray(label)) {
+              return label.join(" ");
+            } else {
+              return label;
+            }
+          },
+        },
+        titleFont: { family: "Vazirmatn" },
+        bodyFont: { family: "Vazirmatn" },
+      };
+
+      const ctxProfit = document.getElementById("profitChart").getContext("2d");
+      const profitLabelsRaw = ["سود شما با پلتفرم اختصاصی", "سود از دست رفته (شریک فعلی)"];
+      const profitLabels = profitLabelsRaw.map(wrapLabel);
+
+      new Chart(ctxProfit, {
+        type: "doughnut",
+        data: {
+          labels: profitLabels,
+          datasets: [
+            {
+              data: [500, 250],
+              backgroundColor: ["#F97316", "#E2E8F0"],
+              borderWidth: 0,
+              hoverOffset: 10,
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: "bottom",
+              labels: { font: { family: "Vazirmatn", size: 14 } },
+            },
+            tooltip: commonTooltipConfig,
+          },
+          cutout: "70%",
+        },
+      });
+
+      const ctxChannel = document.getElementById("channelChart").getContext("2d");
+      const channelLabelsRaw = [
+        "ترب و ایمالز (موتور جستجو)",
+        "سایت اختصاصی (ترافیک مستقیم)",
+        "دیجی‌کالا (مارکت‌پلیس)",
+        "شبکه‌های اجتماعی (اینستاگرام)",
+      ];
+      const channelLabels = channelLabelsRaw.map(wrapLabel);
+
+      new Chart(ctxChannel, {
+        type: "bar",
+        data: {
+          labels: channelLabels,
+          datasets: [
+            {
+              label: "پتانسیل حجم فروش",
+              data: [85, 40, 95, 60],
+              backgroundColor: "#14B8A6",
+              borderRadius: 6,
+            },
+            {
+              label: "حاشیه سود (بعد از کسر هزینه‌ها)",
+              data: [75, 95, 45, 80],
+              backgroundColor: "#1E3A8A",
+              borderRadius: 6,
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          indexAxis: "y",
+          plugins: {
+            legend: {
+              position: "top",
+              labels: { font: { family: "Vazirmatn" } },
+            },
+            tooltip: commonTooltipConfig,
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: { font: { family: "Vazirmatn" } },
+            },
+            y: {
+              ticks: { font: { family: "Vazirmatn" } },
+            },
+          },
+        },
+      });
+    </script>
+  </body>
+</html>
